@@ -5,9 +5,9 @@
 
 :root {
   /* Tema azul oscuro profesional */
-  --background: #0f172a;
+  --background: #050b1a;
   --foreground: #f1f5f9;
-  --card: #1e293b;
+  --card: #0f1a33;
   --card-foreground: #f1f5f9;
   --popover: #0f172a;
   --popover-foreground: #f1f5f9;
@@ -21,7 +21,7 @@
   --accent-foreground: #0f172a;
   --destructive: #ef4444;
   --destructive-foreground: #fca5a5;
-  --border: #334155;
+  --border: #1e2a44;
   --input: #1e293b;
   --ring: #60a5fa;
   --chart-1: #3b82f6;
@@ -68,8 +68,8 @@
 }
 
 @theme inline {
-  --font-sans: "Concert One", "Concert One Fallback", sans-serif;
-  --font-mono: "Courier New", monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -120,48 +120,164 @@
 /* Componentes personalizados para portafolio */
 @layer components {
   .gradient-text {
-    @apply bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-sky-400 via-blue-400 to-violet-400 bg-clip-text text-transparent;
   }
+
+  .section-title {
+    background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 45%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Titular del hero: gradiente vertical cian -> violeta con brillo animado */
+  .hero-gradient {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hero-shift 6s ease-in-out infinite alternate;
+  }
+
+  .hero-l1 { background-image: linear-gradient(90deg, #38bdf8, #60a5fa 55%, #7aa2fb); background-size: 200% 100%; }
+  .hero-l2 { background-image: linear-gradient(90deg, #6b9cfb, #818cf8); background-size: 200% 100%; }
+  .hero-l3 { background-image: linear-gradient(90deg, #7c8cf8, #a78bfa 60%, #c4b5fd); background-size: 200% 100%; }
 
   .smooth-transition {
     @apply transition-all duration-500 ease-out;
   }
+
+  .card-surface {
+    @apply rounded-xl border border-slate-700/60 bg-[#0c1730]/90 transition-all duration-300 ease-out;
+  }
+  .card-surface:hover {
+    @apply border-sky-400/70 -translate-y-1;
+    box-shadow: 0 18px 40px -18px rgba(56, 189, 248, 0.45);
+  }
+
+  .tech-chip {
+    @apply inline-block rounded-md bg-slate-800/90 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-200 transition-colors duration-200;
+  }
+  .tech-chip:hover {
+    @apply bg-blue-500/30 text-sky-200;
+  }
+
+  .section-divider {
+    @apply mx-auto max-w-6xl border-t border-slate-800/80;
+  }
 }
 
-/* Animaciones personalizadas */
-@layer utilities {
-  @keyframes blob {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
-    }
-    33% {
-      transform: translate(30px, -50px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
-  }
+/* ---------- Animaciones ---------- */
+@keyframes hero-shift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
 
-  .animate-blob {
-    animation: blob 7s infinite;
-  }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
 
-  .animation-delay-2000 {
-    animation-delay: 2s;
-  }
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, 0) scale(1); }
+  50% { opacity: 0.85; transform: translate(-50%, 0) scale(1.08); }
+}
 
-  .animation-delay-4000 {
-    animation-delay: 4s;
-  }
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
 
-  /* Efecto hover para elementos */
-  .hover-lift {
-    @apply hover:shadow-xl hover:shadow-blue-500/25 hover:-translate-y-1;
-  }
+@keyframes draw-line {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
 
-  /* Estilos para códigos o elementos tech */
-  .tech-badge {
-    @apply px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold border border-blue-400/30;
+@keyframes ping-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-glow {
+  animation: glow-pulse 8s ease-in-out infinite;
+}
+
+.animate-float-soft {
+  animation: float-soft 2.2s ease-in-out infinite;
+}
+
+.animate-ping-ring {
+  animation: ping-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Reveal al hacer scroll (components/reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(4px);
+  will-change: opacity, transform;
+}
+.reveal[data-dir="up"] { transform: translateY(32px); }
+.reveal[data-dir="left"] { transform: translateX(-40px); }
+.reveal[data-dir="right"] { transform: translateX(40px); }
+.reveal[data-dir="scale"] { transform: scale(0.94); }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.timeline-line {
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.timeline-line.is-visible {
+  animation: draw-line 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
+  .reveal, .animate-fade-up { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .timeline-line { transform: none !important; }
+}
+
+/* Tarjetas de proyecto que giran (components/projects.tsx) */
+.flip-scene {
+  perspective: 1600px;
+}
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+  box-shadow: 0 18px 40px -18px rgba(56, 189, 248, 0.45);
+}
+/* El hover-lift no debe pelear con el giro */
+.flip-card .flip-face:hover {
+  transform: none;
+}
+.flip-card .flip-back:hover {
+  transform: rotateY(180deg);
+}
+.flip-scene:hover .flip-card:not(.is-flipped) {
+  transform: translateY(-4px);
 }

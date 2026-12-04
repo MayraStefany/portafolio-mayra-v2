@@ -1,133 +1,117 @@
 /**
- * FOOTER SECTION - Versión 2
+ * FOOTER - Contacto
  *
- * Componente del pie de página con navegación rápida, contacto y redes sociales
- * Incluye: Links, información de contacto, botón de CV y copyright
- *
- * Características:
- * - Links navegables con scroll suave
- * - Botones sociales funcionales
- * - Descarga de CV integrada
+ * Branding, navegación rápida, datos de contacto y redes
+ * (LinkedIn, GitHub y descarga del CV).
  */
 
 "use client"
 
 import Link from "next/link"
+import { ExternalLink } from "lucide-react"
+import Reveal from "@/components/reveal"
+
+const CV_URL = "/CV_Mayra%20Torres%20Munares.pdf"
+
+const quickLinks = [
+  { label: "Inicio", href: "#home" },
+  { label: "Sobre mí", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Proyectos", href: "#projects" },
+  { label: "Experiencia", href: "#experience" },
+]
+
+const socials = [
+  { label: "LinkedIn", short: "in", href: "https://linkedin.com/in/mayra-stefany-torres-munares" },
+  { label: "GitHub", short: "gh", href: "https://github.com/MayraStefany" },
+]
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
-  const handleDownloadCV = () => {
-    const cvUrl = "CV_Mayra Torres Munares.pdf"
-    const link = document.createElement("a")
-    link.href = cvUrl
-    link.download = "CV_Mayra Torres Munares.pdf"
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
-
-  const handleEmail = () => {
-    window.location.href = "mailto:mayratorresmunares@gmail.com"
-  }
-
-  const handleGitHub = () => {
-    window.open("https://github.com/MayraStefany", "_blank")
-  }
-
-  const handleLinkedIn = () => {
-    window.open("https://linkedin.com/in/mayra-stefany-torres-munares", "_blank")
-  }
-
-  const socialLinks = [
-    { label: "GitHub", action: handleGitHub, color: "hover:text-slate-300" },
-    { label: "LinkedIn", action: handleLinkedIn, color: "hover:text-blue-400" },
-    { label: "Email", action: handleEmail, color: "hover:text-orange-400" },
-  ]
-
-  const quickLinks = [
-    { label: "Inicio", href: "#home" },
-    { label: "Sobre mí", href: "#about" },
-    { label: "Skills", href: "#skills" },
-    { label: "Proyectos", href: "#projects" },
-    { label: "Experiencia", href: "#experience" },
-  ]
-
   return (
-    <footer
-      id="contact"
-      className="py-16 px-4 bg-gradient-to-t from-slate-950 via-slate-950 to-transparent border-t border-slate-800"
-    >
+    <footer id="contact" className="mt-16 border-t border-slate-800 bg-[#040915] px-4 pt-20 pb-8">
       <div className="max-w-6xl mx-auto">
-        {/* Grid Principal - 4 Columnas */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1.3fr_1fr] gap-10 mb-14">
           {/* Branding */}
-          <div>
-            <h3 className="text-2xl font-bold gradient-text mb-3">Mayra</h3>
-            <p className="text-muted text-sm">
+          <Reveal>
+            <p className="font-extrabold tracking-tight mb-3">
+              <span className="text-sm text-slate-300">Mayra</span>{" "}
+              <span className="text-xl text-blue-300">| DevOps Engineer</span>
+            </p>
+            <p className="text-[13px] text-slate-300 leading-[1.9] max-w-[230px]">
               Soluciones de infraestructura, automatización y escalabilidad para empresas modernas.
             </p>
-          </div>
+          </Reveal>
 
-          {/* Navegación Rápida */}
-          <div>
-            <h4 className="text-lg font-semibold text-foreground mb-4">Navegación</h4>
-            <ul className="space-y-2">
+          {/* Navegación */}
+          <Reveal delay={100}>
+            <h4 className="text-slate-100 mb-5">Navegación</h4>
+            <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-muted hover:text-blue-400 smooth-transition text-sm">
+                  <Link
+                    href={link.href}
+                    className="text-[13px] text-blue-300 hover:text-sky-300 hover:translate-x-1 inline-block transition-all duration-300"
+                  >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          {/* Información de Contacto */}
-          <div>
-            <h4 className="text-lg font-semibold text-foreground mb-4">Contacto</h4>
-            <ul className="space-y-2 text-sm text-muted">
-              <li>Email: mayratorresmunares@gmail.com</li>
-              <li>Teléfono: +51 951 062 517</li>
+          {/* Contacto */}
+          <Reveal delay={200}>
+            <h4 className="text-slate-100 mb-5">Contacto</h4>
+            <ul className="space-y-2.5 text-[13px] text-slate-300">
+              <li>
+                <a href="mailto:mayratorresmunares@gmail.com" className="hover:text-sky-300 transition-colors">
+                  mayratorresmunares@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+51951062517" className="hover:text-sky-300 transition-colors">
+                  +51 951 062 517
+                </a>
+              </li>
               <li>Ubicación: Perú</li>
             </ul>
-          </div>
+          </Reveal>
 
-          {/* Redes Sociales */}
-          <div>
-            <h4 className="text-lg font-semibold text-foreground mb-4">Sígueme</h4>
-            <div className="flex gap-4">
-              {socialLinks.map((social) => (
-                <button
-                  key={social.label}
-                  onClick={social.action}
-                  className={`text-slate-400 ${social.color} smooth-transition cursor-pointer hover:scale-110 active:scale-95`}
-                  title={social.label}
-                  type="button"
+          {/* Redes */}
+          <Reveal delay={300}>
+            <h4 className="text-slate-100 mb-5">Sígueme</h4>
+            <div className="flex items-center gap-4 text-[13px] text-slate-300">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={s.label}
+                  aria-label={s.label}
+                  className="font-bold hover:text-sky-300 hover:-translate-y-0.5 transition-all duration-300"
                 >
-                  <div className="w-6 h-6 flex items-center justify-center text-sm font-bold">
-                    {social.label.charAt(0)}
-                  </div>
-                </button>
+                  {s.short}
+                </a>
               ))}
+              <a
+                href={CV_URL}
+                download="CV_Mayra Torres Munares.pdf"
+                title="Descargar CV"
+                aria-label="Descargar CV"
+                className="hover:text-sky-300 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <ExternalLink className="w-4 h-4" />
+              </a>
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        {/* Divider y Botón de CV */}
-        <div className="py-8 text-center border-t border-slate-800">
-          <button
-            onClick={handleDownloadCV}
-            className="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg smooth-transition mb-4 active:scale-95"
-          >
-            Descargar Mi CV
-          </button>
-        </div>
-
-        {/* Copyright */}
-        <div className="pt-4 border-t border-slate-800 text-center text-muted text-sm">
-          <p>© {currentYear} Mayra | DevOps Engineer. Todos los derechos reservados.</p>
-          <p className="mt-2 text-slate-600">Diseñado y desarrollado con pasión por la tecnología</p>
+        <div className="pt-7 border-t border-slate-800 flex flex-col md:flex-row gap-2 justify-between text-xs">
+          <p className="text-slate-300">© {currentYear} Mayra Torres. Todos los derechos reservados.</p>
+          <p className="text-slate-500">Diseñado y desarrollado con pasión por la tecnología.</p>
         </div>
       </div>
     </footer>

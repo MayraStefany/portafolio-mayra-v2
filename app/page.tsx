@@ -36,15 +36,19 @@ import Footer from "@/components/footer"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900">
+    <main className="min-h-screen bg-[#050b1a] text-slate-100 overflow-x-clip">
       {/* Navegación Principal - Sticky al top */}
       <Navigation />
 
       {/* Secciones del Portafolio */}
       <Hero />
+      <hr className="section-divider" />
       <About />
+      <hr className="section-divider" />
       <Skills />
+      <hr className="section-divider" />
       <Projects />
+      <hr className="section-divider" />
       <Experience />
       <Footer />
     </main>

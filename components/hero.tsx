@@ -1,99 +1,101 @@
 /**
- * HERO SECTION - Versión 2
+ * HERO SECTION
  *
- * Componente hero principal con animaciones visuales y llamadas a acción
- * Incluye: Título principal, descripción, botones y elementos visuales animados
- *
- * Características:
- * - Blobs animados de fondo
- * - Fade-in animation al cargar
- * - Botones funcionales (CV y Proyectos)
- * - Efecto scroll indicator
+ * Presentación principal: badge, saludo, titular con gradiente animado,
+ * descripción y llamadas a la acción. Cada línea entra en cascada
+ * (animate-fade-up) y el fondo tiene un brillo radial que "respira".
  */
 
 "use client"
 
-import { useEffect, useState } from "react"
+import { ArrowDown, ArrowUpRight, Zap } from "lucide-react"
+
+const step = (i: number) => ({ animationDelay: `${150 + i * 140}ms` })
 
 export default function Hero() {
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
-
-  const handleDownloadCV = () => {
-    const cvUrl = "CV_Mayra Torres Munares.pdf"
-    const link = document.createElement("a")
-    link.href = cvUrl
-    link.download = "CV_Mayra Torres Munares.pdf"
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
-
-  const handleGoToProjects = () => {
-    const projectsSection = document.getElementById("projects")
-    if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: "smooth" })
-    }
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
   }
 
   return (
-    <section id="home" className="min-h-[90vh] flex items-center justify-center px-4 py-20 relative overflow-hidden">
-      {/* Elementos visuales animados de fondo */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 left-1/4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-        <div className="absolute top-40 right-1/4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-1/2 w-72 h-72 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+    <section
+      id="home"
+      className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-24 overflow-hidden"
+    >
+      {/* Brillo de fondo */}
+      <div className="pointer-events-none absolute inset-0 -z-0">
+        <div className="animate-glow absolute left-1/2 top-[-10%] h-[620px] w-[900px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.28),transparent_65%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       </div>
 
-      {/* Contenido Principal */}
-      <div
-        className={`max-w-4xl mx-auto text-center smooth-transition ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-      >
-        {/* Badge de Especialidad */}
-        <div className="mb-8 inline-block">
-          <span className="px-4 py-2 rounded-full bg-blue-500/20 text-blue-300 text-sm font-medium border border-blue-400/30">
-            ⚡ DevOps Engineer & MLOps Enthusiast
+      <div className="relative max-w-5xl mx-auto text-center">
+        {/* Badge */}
+        <div className="animate-fade-up mb-8 inline-flex" style={step(0)}>
+          <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/40 bg-blue-950/40 px-4 py-2 font-mono text-xs font-bold text-sky-300 shadow-[0_0_24px_-8px_rgba(56,189,248,0.6)]">
+            <Zap className="w-3.5 h-3.5" />
+            DevOps Engineer · Frontend Developer
           </span>
         </div>
 
-        {/* Título Principal */}
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 gradient-text text-balance">
-          Automatización y Infraestructura en la Nube
+        {/* Saludo */}
+        <p
+          className="animate-fade-up text-5xl md:text-7xl font-light tracking-tighter leading-none text-slate-100"
+          style={step(1)}
+        >
+          Hi, I&apos;m <span className="text-sky-400">Mayra Torres</span>
+        </p>
+
+        {/* Titular */}
+        <h1 className="mt-3 text-6xl md:text-8xl font-black tracking-[-0.06em] leading-[0.92]">
+          <span className="animate-fade-up hero-gradient hero-l1 inline-block pb-1" style={step(2)}>
+            Construyo sistemas
+          </span>
+          <br />
+          <span className="animate-fade-up hero-gradient hero-l2 inline-block pb-1" style={step(3)}>
+            que
+          </span>
+          <br />
+          <span className="animate-fade-up hero-gradient hero-l3 inline-block pb-2" style={step(4)}>
+            mueven ideas.
+          </span>
         </h1>
 
         {/* Descripción */}
-        <p className="text-lg md:text-xl text-muted mb-8 max-w-2xl mx-auto text-balance leading-relaxed">
-          Especializado en crear soluciones escalables y seguras que optimizan infraestructura, automatizan procesos
-          críticos y reducen tiempos operativos en entornos Cloud y On-Premise.
+        <p
+          className="animate-fade-up mt-8 text-base text-slate-300 max-w-[660px] mx-auto leading-relaxed"
+          style={step(5)}
+        >
+          Construyo productos digitales con React, TypeScript, automatización e IA para resolver problemas reales de
+          operaciones, infraestructura y experiencia de usuario.
         </p>
 
-        {/* Botones de CTA */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        {/* CTAs */}
+        <div className="animate-fade-up mt-9 flex flex-col sm:flex-row gap-4 justify-center" style={step(6)}>
           <button
-            onClick={handleDownloadCV}
-            className="px-8 py-4 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg smooth-transition shadow-lg hover:shadow-blue-500/50 active:scale-95"
+            onClick={() => scrollTo("projects")}
+            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-blue-500 px-6 py-3.5 font-bold text-white shadow-[0_10px_30px_-10px_rgba(59,130,246,0.8)] transition-all duration-300 hover:bg-blue-400 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-10px_rgba(59,130,246,0.9)] active:scale-95"
           >
-            Descargar CV
+            Ver mis proyectos
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
           <button
-            onClick={handleGoToProjects}
-            className="px-8 py-4 border-2 border-blue-400 text-blue-300 hover:bg-blue-500/10 font-semibold rounded-lg smooth-transition active:scale-95"
+            onClick={() => scrollTo("contact")}
+            className="group inline-flex items-center justify-center gap-2 rounded-lg border border-blue-400/70 px-6 py-3.5 font-bold text-slate-100 transition-all duration-300 hover:bg-blue-500/10 hover:border-sky-300 hover:-translate-y-0.5 active:scale-95"
           >
-            Mis Proyectos
+            Hablemos
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
         </div>
 
-        {/* Indicador de Scroll */}
-        <div className="mt-16 flex justify-center">
-          <div className="animate-bounce text-blue-400">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        </div>
+        {/* Indicador de scroll */}
+        <button
+          onClick={() => scrollTo("about")}
+          aria-label="Ir a Sobre mí"
+          className="animate-fade-up mt-16 inline-flex text-blue-400 hover:text-sky-300 transition-colors"
+          style={step(7)}
+        >
+          <ArrowDown className="w-5 h-5 animate-float-soft" />
+        </button>
       </div>
     </section>
   )

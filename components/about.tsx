@@ -1,91 +1,108 @@
 /**
- * ABOUT SECTION - Versión 2
+ * ABOUT SECTION - "01 / Perfil"
  *
- * Componente que muestra información profesional sobre Mayra
- * Incluye: Descripción, experiencia, skills principales y estadísticas
- *
- * Características:
- * - Animación de entrada con Intersection Observer
- * - Estadísticas visuales con grid responsivo
- * - Colores temáticos para destacar información clave
+ * Texto de presentación con frases destacadas y tarjetas de estadísticas
+ * cuyos números se animan (conteo) al entrar en pantalla.
  */
 
 "use client"
 
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useState } from "react"
+import Reveal, { SectionHeader, useInView } from "@/components/reveal"
 
-export default function About() {
-  const [isVisible, setIsVisible] = useState(false)
-  const ref = useRef(null)
+const stats = [
+  { value: 5, suffix: "+", label: "Años experiencia" },
+  { value: 10, suffix: "+", label: "Proyectos completados" },
+  { value: 12, suffix: "+", label: "Tecnologías" },
+  { value: 100, suffix: "%", label: "Dedicación" },
+]
+
+function CountUp({ to, suffix, start }: { to: number; suffix: string; start: boolean }) {
+  const [n, setN] = useState(0)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setIsVisible(true)
-    })
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
-
-  const stats = [
-    { number: "5+", label: "Años Experiencia" },
-    { number: "10+", label: "Proyectos Completados" },
-    { number: "12+", label: "Tecnologías" },
-    { number: "100%", label: "Dedicación" },
-  ]
+    if (!start) return
+    const duration = 1400
+    const t0 = performance.now()
+    let frame = 0
+    const tick = (t: number) => {
+      const p = Math.min((t - t0) / duration, 1)
+      const eased = 1 - Math.pow(1 - p, 3)
+      setN(Math.round(eased * to))
+      if (p < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [start, to])
 
   return (
-    <section id="about" className="py-20 px-4" ref={ref}>
+    <>
+      {n}
+      {suffix}
+    </>
+  )
+}
+
+export default function About() {
+  const { ref: statsRef, inView } = useInView<HTMLDivElement>(0.3)
+
+  return (
+    <section id="about" className="py-24 px-4">
       <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Sección de Contenido - Texto sobre Mayra */}
-          <div
-            className={`space-y-6 smooth-transition ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold gradient-text">Sobre mí</h2>
+        <SectionHeader index="01" eyebrow="Perfil" title="Sobre mí" />
 
-            <div className="space-y-4 text-base md:text-lg text-muted leading-relaxed">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-14 items-center">
+          {/* Texto */}
+          <div className="space-y-5 text-[15px] md:text-base text-slate-200 leading-[1.85]">
+            <Reveal direction="left">
               <p>
-                Soy <span className="text-blue-400 font-semibold">DevOps Engineer</span> con experiencia en{" "}
-                <span className="text-cyan-300 font-semibold">automatización de procesos críticos</span> en entornos{" "}
-                <span className="text-indigo-300 font-semibold">Cloud y On-Premise</span>.
+                Soy <span className="font-bold text-blue-400">DevOps Engineer y desarrolladora web</span> con
+                experiencia creando soluciones para operaciones críticas en Cloud y On-Premise.
               </p>
-
+            </Reveal>
+            <Reveal direction="left" delay={100}>
               <p>
-                He desarrollado <span className="text-purple-300 font-semibold">chatbots personalizados</span>, flujos
-                automatizados con APIs REST, e integraciones con herramientas empresariales como{" "}
-                <span className="font-semibold">IIS, SQL, SAP y Microsoft Teams</span>.
+                En Kyndryl desarrollo interfaces{" "}
+                <span className="font-bold text-sky-400">
+                  responsive para reservas y gestión de trabajos en datacenter
+                </span>
+                , trabajando con React, TypeScript y frontend orientado a una experiencia clara y eficiente.
               </p>
-
+            </Reveal>
+            <Reveal direction="left" delay={200}>
               <p>
-                Mis <span className="text-blue-400 font-semibold">skills principales</span> incluyen:{" "}
-                <strong>Bash, PowerShell, Python, Ansible, Kubernetes, Jenkins, Azure</strong> y{" "}
-                <strong>React/Firebase</strong>.
+                También construyo{" "}
+                <span className="font-bold text-fuchsia-400">
+                  automatizaciones, integraciones con APIs y herramientas empresariales
+                </span>{" "}
+                como IIS, SQL, SAP y Microsoft Teams.
               </p>
-
+            </Reveal>
+            <Reveal direction="left" delay={300}>
               <p>
-                Actualmente en formación en <span className="text-cyan-300 font-semibold">MLOps</span>, explorando{" "}
-                <strong>Docker, MLflow y Airflow</strong> para ampliar capacidades en ingeniería de datos y modelos ML.
+                Mi perfil combina desarrollo frontend, fundamentos de bases de datos y automatización para convertir
+                necesidades operativas en productos digitales útiles, mantenibles y escalables.
               </p>
-
-              <p className="italic text-slate-500 pt-4">
-                Apasionado por la mejora continua, documentación de buenas prácticas y soluciones innovadoras que
+            </Reveal>
+            <Reveal direction="left" delay={400}>
+              <p className="italic text-slate-400">
+                Apasionada por la mejora continua, documentación de buenas prácticas y soluciones innovadoras que
                 faciliten el trabajo en equipo.
               </p>
-            </div>
+            </Reveal>
           </div>
 
-          {/* Sección de Estadísticas - Grid de 2x2 */}
-          <div
-            className={`grid grid-cols-2 gap-4 smooth-transition ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}
-          >
+          {/* Estadísticas */}
+          <div ref={statsRef} className="grid grid-cols-2 gap-4">
             {stats.map((stat, idx) => (
-              <div
-                key={idx}
-                className="group bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg p-6 border border-slate-700 hover:border-blue-400 smooth-transition hover:shadow-lg hover:shadow-blue-500/20"
-              >
-                <div className="text-3xl font-bold gradient-text mb-2">{stat.number}</div>
-                <div className="text-sm text-muted">{stat.label}</div>
-              </div>
+              <Reveal key={stat.label} direction="scale" delay={idx * 120}>
+                <div className="card-surface p-6 h-full">
+                  <div className="text-3xl font-extrabold tracking-tight text-blue-400 mb-2 tabular-nums">
+                    <CountUp to={stat.value} suffix={stat.suffix} start={inView} />
+                  </div>
+                  <div className="text-[13px] text-slate-300">{stat.label}</div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

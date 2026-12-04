@@ -1,142 +1,226 @@
 /**
- * PROJECTS SECTION - Versión 2
+ * PROJECTS SECTION - "03 / Selected work"
  *
- * Componente que muestra proyectos destacados con filtrado por categoría
- * Incluye: Título, descripción, tecnologías, estado e impacto
+ * Tarjetas que giran en 3D: al hacer clic se muestra el resumen del proyecto
+ * (descripción + impacto + tecnologías). Solo una tarjeta puede estar
+ * volteada a la vez: al abrir otra, la anterior vuelve a su frente.
  *
- * Características:
- * - Filtros funcionales por categoría
- * - Cards de proyecto con información detallada
- * - Animación escalonada de entrada
+ * - Filtros por categoría (las tarjetas re-animan y se cierran al cambiar)
+ * - Zoom suave de la imagen y elevación de la tarjeta en hover
+ *
+ * Imágenes en /public/projects.
  */
 
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState } from "react"
+import { ArrowUpRight, Zap } from "lucide-react"
+import Reveal, { SectionHeader } from "@/components/reveal"
+
+type Category = "frontend" | "fullstack" | "automation"
+
+const projects: {
+  title: string
+  description: string
+  impact: string
+  tags: string[]
+  categories: Category[]
+  status: string
+  image: string
+}[] = [
+  {
+    title: "ReservaFlow · Service Intelligence",
+    description:
+      "Una plataforma para organizar reservas y trabajos de servicio. La IA analiza urgencia, repetición e impacto para ayudar al equipo a decidir qué atender primero.",
+    impact: "Convierte solicitudes operativas en prioridades accionables",
+    tags: ["React", "TypeScript", "AI prioritization", "REST APIs", "Database"],
+    categories: ["fullstack", "frontend"],
+    status: "En progreso",
+    image: "/projects/reservaflow.webp",
+  },
+  {
+    title: "BookMood · Tu próxima historia",
+    description:
+      "Un organizador de libros que conversa contigo, entiende cómo te sientes y recomienda una lectura explicando de forma cercana por qué puede acompañarte hoy.",
+    impact: "Personaliza el hábito de lectura con IA conversacional",
+    tags: ["React", "TypeScript", "AI chat", "Responsive UI"],
+    categories: ["frontend"],
+    status: "En progreso",
+    image: "/projects/bookmood.webp",
+  },
+  {
+    title: "Cloud Village · Learn by playing",
+    description:
+      "Un juego educativo en un mundo de cabañas y tecnología. Cada misión convierte conceptos de Linux, Cloud y programación en una historia fácil de seguir.",
+    impact: "Hace accesibles conceptos técnicos mediante narrativa",
+    tags: ["Game design", "Linux", "Cloud basics", "Gemini"],
+    categories: ["frontend"],
+    status: "Concepto",
+    image: "/projects/cloud-village.webp",
+  },
+  {
+    title: "Automatización de infraestructura empresarial",
+    description:
+      "Workflows que conectan infraestructura, APIs y sistemas empresariales para automatizar snapshots, servicios IIS, SQL y SAP con evidencias y estados actualizados.",
+    impact: "Redujo una tarea de 6 horas a 1 hora",
+    tags: ["Ansible", "Python", "REST APIs", "Azure"],
+    categories: ["automation"],
+    status: "Completado",
+    image: "/projects/automation.webp",
+  },
+]
+
+const filters: { id: "all" | Category; label: string }[] = [
+  { id: "all", label: "Todos" },
+  { id: "frontend", label: "Frontend" },
+  { id: "fullstack", label: "Full-stack" },
+  { id: "automation", label: "Automation" },
+]
+
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span key={tag} className="tech-chip">
+          {tag}
+        </span>
+      ))}
+    </div>
+  )
+}
 
 export default function Projects() {
-  const [isVisible, setIsVisible] = useState(false)
-  const [selectedCategory, setSelectedCategory] = useState("all")
-  const ref = useRef(null)
+  const [selected, setSelected] = useState<"all" | Category>("all")
+  const [flipped, setFlipped] = useState<string | null>(null)
+  const visible = selected === "all" ? projects : projects.filter((p) => p.categories.includes(selected))
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setIsVisible(true)
-    })
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
-
-  const projects = [
-    {
-      title: "Automatización de Infraestructura Empresarial",
-      description:
-        "Solución completa de automatización para provisioning de servidores y gestión de configuración en múltiples datacenters",
-      tags: ["Ansible", "Python", "Azure", "Infrastructure as Code"],
-      category: "automation",
-      status: "Completado",
-      impact: "Reducción de 70% en tiempo de deployment",
-    },
-    {
-      title: "Chatbot SAP con Teams Integration",
-      description:
-        "Bot personalizado para consultas automatizadas en SAP con notificaciones en tiempo real en Microsoft Teams",
-      tags: ["Python", "SAP API", "Microsoft Teams", "REST API"],
-      category: "integration",
-      status: "Completado",
-      impact: "Automatizó 500+ consultas mensuales",
-    },
-    {
-      title: "Pipeline CI/CD Multi-Stage",
-      description:
-        "Implementación de pipeline completo con Jenkins para orquestación de microservicios y deployes automatizados",
-      tags: ["Jenkins", "Docker", "Kubernetes", "Git"],
-      category: "devops",
-      status: "Completado",
-      impact: "Aumentó velocidad de release a 5x",
-    },
-    {
-      title: "MLOps Platform",
-      description:
-        "Plataforma de MLOps con versionado de modelos, experimentos y deploys automáticos usando MLflow y Airflow",
-      tags: ["MLOps", "MLflow", "Airflow", "Docker", "Python"],
-      category: "mlops",
-      status: "En Progreso",
-      impact: "Redujo ciclo de ML en 60%",
-    },
-  ]
-
-  const categories = ["all", "automation", "integration", "devops", "mlops"]
-  const filteredProjects =
-    selectedCategory === "all" ? projects : projects.filter((p) => p.category === selectedCategory)
+  const changeFilter = (id: "all" | Category) => {
+    setSelected(id)
+    setFlipped(null)
+  }
 
   return (
-    <section id="projects" className="py-20 px-4" ref={ref}>
-      <div className="max-w-6xl mx-auto">
-        {/* Encabezado */}
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center gradient-text">Proyectos Destacados</h2>
-        <p className="text-center text-muted mb-12 max-w-2xl mx-auto">
-          Trabajos destacados que demuestran expertise en DevOps, Automatización e Infraestructura
-        </p>
+    <section id="projects" className="py-24 px-4">
+      <div className="max-w-5xl mx-auto">
+        <SectionHeader
+          index="03"
+          eyebrow="Selected work"
+          title="Proyectos destacados"
+          subtitle="Proyectos personales donde desarrollo código, exploro IA y diseño soluciones escalables desde el frontend hasta la automatización."
+        />
 
-        {/* Botones de Filtro */}
-        <div className="flex justify-center gap-3 mb-12 flex-wrap">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full smooth-transition ${
-                selectedCategory === cat ? "bg-blue-500 text-white" : "bg-slate-800 text-muted hover:bg-slate-700"
-              }`}
-            >
-              {cat === "all" ? "Todos" : cat.charAt(0).toUpperCase() + cat.slice(1)}
-            </button>
-          ))}
-        </div>
+        {/* Filtros */}
+        <Reveal delay={250}>
+          <div className="flex justify-center gap-3 mb-12 flex-wrap">
+            {filters.map((f) => (
+              <button
+                key={f.id}
+                onClick={() => changeFilter(f.id)}
+                className={`rounded-full px-5 py-3 font-bold transition-all duration-300 active:scale-95 ${
+                  selected === f.id
+                    ? "bg-blue-500 text-white shadow-[0_8px_24px_-8px_rgba(59,130,246,0.9)]"
+                    : "bg-slate-800/80 text-slate-200 hover:bg-slate-700 hover:-translate-y-0.5"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </Reveal>
 
-        {/* Grid de Proyectos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredProjects.map((project, idx) => (
-            <div
-              key={idx}
-              className={`group bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-lg p-8 border border-slate-700 hover:border-blue-400 smooth-transition hover:shadow-lg hover:shadow-blue-500/20 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
-              style={{
-                transitionDelay: `${idx * 100}ms`,
-              }}
-            >
-              {/* Encabezado del Proyecto */}
-              <div className="flex items-start justify-between mb-4">
-                <h3 className="text-2xl font-bold text-foreground flex-1">{project.title}</h3>
-                <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold ml-2">
-                  {project.status}
-                </span>
-              </div>
+        {/* Grid: key = filtro para relanzar la animación al cambiar */}
+        <div key={selected} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {visible.map((project, idx) => {
+            const isFlipped = flipped === project.title
+            const toggle = () => setFlipped(isFlipped ? null : project.title)
 
-              {/* Descripción */}
-              <p className="text-muted mb-4">{project.description}</p>
-
-              {/* Box de Impacto */}
-              <div className="bg-slate-900/50 rounded p-3 mb-4 border-l-2 border-cyan-400">
-                <p className="text-sm text-cyan-300">
-                  <strong>Impacto:</strong> {project.impact}
-                </p>
-              </div>
-
-              {/* Tags de Tecnologías */}
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-1 rounded text-xs bg-slate-700/50 text-slate-300 hover:bg-blue-500/30 hover:text-blue-300 smooth-transition"
+            return (
+              <Reveal key={project.title} delay={idx * 120} className="h-full">
+                <div className="flip-scene h-full">
+                  <div
+                    className={`flip-card relative h-full ${isFlipped ? "is-flipped" : ""}`}
+                    onClick={toggle}
                   >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+                    {/* ---------- Frente ---------- */}
+                    <article
+                      className="flip-face card-surface group overflow-hidden h-full flex flex-col cursor-pointer"
+                      aria-hidden={isFlipped}
+                    >
+                      <div className="relative h-48 overflow-hidden border-b border-slate-700/60">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c1730]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                      </div>
+
+                      <div className="p-7 flex flex-col flex-1">
+                        <div className="flex items-start justify-between gap-3 mb-5">
+                          <h3 className="text-lg md:text-xl tracking-tight text-slate-100">{project.title}</h3>
+                          <span className="shrink-0 rounded-full bg-blue-900/70 border border-blue-700/50 px-3 py-1 text-[11px] font-bold text-blue-300">
+                            {project.status}
+                          </span>
+                        </div>
+
+                        <p className="text-[15px] text-slate-300 leading-[1.85]">{project.description}</p>
+
+                        <div className="mt-2">
+                          <Tags tags={project.tags} />
+                        </div>
+
+                        <button
+                          type="button"
+                          tabIndex={isFlipped ? -1 : 0}
+                          aria-expanded={isFlipped}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            toggle()
+                          }}
+                          className="mt-6 inline-flex items-center gap-1.5 self-start font-mono text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
+                        >
+                          Ver resumen del proyecto
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </button>
+                      </div>
+                    </article>
+
+                    {/* ---------- Reverso: resumen ---------- */}
+                    <article
+                      className="flip-face flip-back card-surface absolute inset-0 flex flex-col p-7 cursor-pointer border-sky-400/70"
+                      aria-hidden={!isFlipped}
+                    >
+                      <p className="font-mono text-[11px] font-bold text-sky-400 mb-3">Resumen del proyecto</p>
+                      <h3 className="text-lg md:text-xl tracking-tight text-slate-100 mb-5">{project.title}</h3>
+                      <p className="text-[15px] text-slate-300 leading-[1.85]">{project.description}</p>
+
+                      <div className="mt-6 mb-6 flex items-center gap-3 rounded-r-lg border-l-2 border-sky-400 bg-slate-900/60 px-4 py-4">
+                        <Zap className="w-4 h-4 text-sky-400 shrink-0" />
+                        <p className="text-[13px] font-bold text-sky-400 leading-snug">Impacto: {project.impact}</p>
+                      </div>
+
+                      <Tags tags={project.tags} />
+
+                      <button
+                        type="button"
+                        tabIndex={isFlipped ? 0 : -1}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setFlipped(null)
+                        }}
+                        className="mt-auto pt-6 inline-flex items-center gap-1.5 self-start font-mono text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
+                      >
+                        Volver a la tarjeta
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+                    </article>
+                  </div>
+                </div>
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>

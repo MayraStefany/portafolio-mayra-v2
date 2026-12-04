@@ -1,160 +1,128 @@
 /**
- * EXPERIENCE SECTION - Versión 2
+ * EXPERIENCE SECTION - "04 / Career path"
  *
- * Componente que muestra historial profesional y certificaciones
- * Timeline de experiencias con logros e información detallada
- *
- * Características:
- * - Timeline visual con animaciones
- * - Grid de certificaciones
- * - Logros destacados por rol
+ * Timeline profesional (la línea se "dibuja" al entrar en pantalla y los
+ * puntos laten) + grid de certificaciones.
  */
 
 "use client"
 
-import { useEffect, useState, useRef } from "react"
+import { Check } from "lucide-react"
+import Reveal, { SectionHeader, useInView } from "@/components/reveal"
+
+const experiences = [
+  {
+    role: "IT Automation Specialist",
+    company: "Kyndryl Perú",
+    period: "Jun 2023 – Presente",
+    description:
+      "Automatización de workflows críticos con Ansible, Python y APIs REST, integrando servicios IIS, SQL, SAP, sistemas de tickets y Microsoft Teams. Actualmente también desarrollo aplicaciones web responsive para reservas y gestión de trabajos en datacenter.",
+    technologies: ["React", "TypeScript", "Ansible", "Python", "REST APIs"],
+    achievements: [
+      "Redujo tareas operativas de 6 horas a 1",
+      "Desarrolló interfaces responsive para operaciones de datacenter",
+      "Implementó evidencias y notificaciones automáticas",
+    ],
+  },
+  {
+    role: "IT Specialist Junior",
+    company: "Kyndryl Perú",
+    period: "Nov 2022 – May 2023",
+    description:
+      "Soporte de infraestructura híbrida en Azure y entornos On-Premise, mantenimiento de portales internos y mejora de funcionalidades frontend para sistemas de gestión.",
+    technologies: ["Azure", "React", "Firebase", "Linux", "SQL"],
+    achievements: ["Mejoró portales web en producción", "Implementó el módulo Plan Anual", "Atendió entornos IaaS, PaaS y SaaS"],
+  },
+]
+
+const certifications = [
+  { name: "AWS AI FastTrack | AI Practitioner", issuer: "AWS", year: "2025 – Actualidad" },
+  { name: "MLOps: fundamentos y despliegue", issuer: "Formación especializada", year: "2025" },
+  { name: "Node.js: de cero a experto", issuer: "Udemy", year: "2025" },
+  { name: "ReactJS", issuer: "Coderhouse", year: "2024" },
+]
 
 export default function Experience() {
-  const [isVisible, setIsVisible] = useState(false)
-  const ref = useRef(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setIsVisible(true)
-    })
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
-
-  const experiences = [
-    {
-      role: "Senior DevOps Engineer",
-      company: "Enterprise Solutions",
-      period: "2022 - Presente",
-      description:
-        "Liderazgo en automatización de infraestructura, implementación de soluciones cloud escalables y gestión de ambientes multi-cloud. Reducción de 70% en tiempos de deployment.",
-      technologies: ["Kubernetes", "Azure", "Ansible", "Jenkins", "Python"],
-      achievements: [
-        "Implementó CI/CD para 50+ microservicios",
-        "Migración completa a Kubernetes",
-        "Reducción 40% en costos cloud",
-      ],
-    },
-    {
-      role: "DevOps Engineer",
-      company: "Tech Startup",
-      period: "2021 - 2022",
-      description:
-        "Desarrollo e implementación de pipelines CI/CD, gestión de contenedores y automatización de deployments. Integración con herramientas empresariales.",
-      technologies: ["Docker", "Jenkins", "GitHub Actions", "PostgreSQL", "REST APIs"],
-      achievements: ["Creó pipeline completamente automatizado", "Redujo downtime en 85%", "Implementó monitoreo 24/7"],
-    },
-    {
-      role: "Junior DevOps Engineer",
-      company: "Global Tech Corp",
-      period: "2020 - 2021",
-      description:
-        "Soporte en infraestructura, configuración de servidores y asistencia en proyectos de automatización. Mentoría en prácticas DevOps.",
-      technologies: ["Bash", "PowerShell", "Linux", "IIS", "SQL"],
-      achievements: ["Certificado en Azure Fundamentals", "Soporte 99.9% uptime", "Documentación de procesos"],
-    },
-  ]
-
-  const certifications = [
-    { name: "Azure Administrator", issuer: "Microsoft", year: "2023" },
-    { name: "Kubernetes Application Developer", issuer: "CNCF", year: "2022" },
-    { name: "AWS Solutions Architect", issuer: "Amazon", year: "2022" },
-    { name: "Ansible Automation", issuer: "Red Hat", year: "2021" },
-  ]
+  const { ref: lineRef, inView: lineVisible } = useInView<HTMLDivElement>(0.05)
 
   return (
-    <section id="experience" className="py-20 px-4" ref={ref}>
+    <section id="experience" className="py-24 px-4">
       <div className="max-w-5xl mx-auto">
-        {/* Encabezado */}
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center gradient-text">Experiencia & Certificaciones</h2>
-        <p className="text-center text-muted mb-16 max-w-2xl mx-auto">
-          Trayectoria profesional y credenciales en tecnologías DevOps y Cloud
-        </p>
+        <SectionHeader
+          index="04"
+          eyebrow="Career path"
+          title="Experiencia & Certificaciones"
+          subtitle="Trayectoria profesional y credenciales en tecnologías DevOps y Cloud."
+        />
 
-        {/* Sección de Historial Profesional */}
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold mb-8 text-blue-400">Historial Profesional</h3>
-          <div className="space-y-8">
+        {/* Historial profesional */}
+        <Reveal>
+          <h3 className="text-2xl text-blue-400 mb-10">Historial profesional</h3>
+        </Reveal>
+
+        <div ref={lineRef} className="relative mb-12">
+          <div
+            className={`timeline-line ${lineVisible ? "is-visible" : ""} absolute left-[13px] top-2 bottom-0 w-px bg-gradient-to-b from-blue-500 via-blue-500/60 to-slate-700`}
+          />
+
+          <div className="space-y-14">
             {experiences.map((exp, idx) => (
-              <div
-                key={idx}
-                className={`group relative pb-8 border-l-2 border-slate-700 hover:border-blue-400 pl-8 smooth-transition ${
-                  isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
-                }`}
-                style={{
-                  transitionDelay: `${idx * 100}ms`,
-                }}
-              >
-                {/* Punto del Timeline */}
-                <div className="absolute -left-3 top-0 w-4 h-4 bg-blue-500 rounded-full border-4 border-slate-950 group-hover:scale-125 smooth-transition"></div>
+              <Reveal key={exp.role} direction="left" delay={idx * 150} className="relative pl-12">
+                {/* Punto del timeline */}
+                <span className="absolute left-[6px] top-1.5 flex h-4 w-4 items-center justify-center">
+                  <span className="animate-ping-ring absolute inline-flex h-full w-full rounded-full bg-blue-500/50" />
+                  <span className="relative h-4 w-4 rounded-full border-2 border-blue-500 bg-[#050b1a] flex items-center justify-center">
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                  </span>
+                </span>
 
-                {/* Título y Periodo */}
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <h4 className="text-xl font-semibold text-blue-400">{exp.role}</h4>
-                    <p className="text-muted">{exp.company}</p>
-                  </div>
-                  <span className="text-sm text-slate-500 whitespace-nowrap ml-4">{exp.period}</span>
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-2">
+                  <h4 className="text-xl text-blue-400">{exp.role}</h4>
+                  <span className="font-mono text-xs font-bold text-slate-400 whitespace-nowrap">{exp.period}</span>
+                </div>
+                <p className="font-bold text-slate-100 mb-1">{exp.company}</p>
+                <p className="text-slate-300 leading-[1.85]">{exp.description}</p>
+
+                <p className="text-sm text-blue-400/80 mt-1 mb-2">Tecnologías:</p>
+                <div className="flex flex-wrap gap-2 mb-2">
+                  {exp.technologies.map((tech) => (
+                    <span key={tech} className="tech-chip">
+                      {tech}
+                    </span>
+                  ))}
                 </div>
 
-                {/* Descripción */}
-                <p className="text-muted mb-3">{exp.description}</p>
-
-                {/* Tecnologías Usadas */}
-                <div className="mb-3">
-                  <p className="text-sm text-slate-400 mb-2">Tecnologías:</p>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.technologies.map((tech) => (
-                      <span key={tech} className="px-2 py-1 text-xs rounded bg-slate-700/50 text-slate-300">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Logros Principales */}
-                <ul className="text-sm text-slate-400 space-y-1">
-                  {exp.achievements.map((achievement, i) => (
-                    <li key={i} className="flex items-start">
-                      <span className="text-green-400 mr-2">✓</span>
-                      <span>{achievement}</span>
+                <ul className="text-sm text-slate-300 space-y-1">
+                  {exp.achievements.map((a) => (
+                    <li key={a} className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                      <span>{a}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
 
-        {/* Sección de Certificaciones */}
-        <div>
-          <h3 className="text-2xl font-bold mb-8 text-blue-400">Certificaciones</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {certifications.map((cert, idx) => (
-              <div
-                key={idx}
-                className={`bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-lg p-4 border border-slate-700 hover:border-blue-400 smooth-transition ${
-                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-                }`}
-                style={{
-                  transitionDelay: `${experiences.length * 100 + idx * 100}ms`,
-                }}
-              >
-                <div className="flex items-start justify-between">
+        {/* Certificaciones */}
+        <Reveal>
+          <h3 className="text-2xl text-blue-400 mb-8">Certificaciones</h3>
+        </Reveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {certifications.map((cert, idx) => (
+            <Reveal key={cert.name} direction="scale" delay={idx * 100}>
+              <div className="card-surface p-6 h-full">
+                <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-semibold text-foreground">{cert.name}</p>
-                    <p className="text-sm text-muted">{cert.issuer}</p>
+                    <p className="text-slate-100 text-[17px] mb-2">{cert.name}</p>
+                    <p className="text-sm text-blue-400">{cert.issuer}</p>
                   </div>
-                  <span className="text-xs text-slate-500">{cert.year}</span>
+                  <span className="font-mono text-xs font-bold text-slate-400 whitespace-nowrap">{cert.year}</span>
                 </div>
               </div>
-            ))}
-          </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
