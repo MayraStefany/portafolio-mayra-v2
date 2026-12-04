@@ -47,3 +47,9 @@ lerna-debug.log*
 # pnpm-lock.yaml
 # package-lock.json
 # yarn.lock
+
+# TypeScript - caché de compilación
+*.tsbuildinfo
+
+# Herramientas locales (asistentes de IA, configuración personal)
+.claude/
