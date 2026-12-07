@@ -1,9 +1,9 @@
 /**
  * REVEAL - Animación de entrada al hacer scroll
  *
- * Envuelve cualquier bloque y lo anima (fade + desplazamiento) cuando entra
- * en el viewport. Usa IntersectionObserver y respeta prefers-reduced-motion
- * (ver .reveal en globals.css).
+ * Envuelve cualquier bloque y lo anima (fade + desplazamiento corto) cuando
+ * entra en el viewport. Usa IntersectionObserver y respeta
+ * prefers-reduced-motion (ver .reveal en globals.css).
  */
 
 "use client"
@@ -33,25 +33,21 @@ export function useInView<T extends Element>(threshold = 0.15) {
   return { ref, inView }
 }
 
-type Direction = "up" | "left" | "right" | "scale"
-
 interface RevealProps {
   children: ReactNode
   delay?: number
-  direction?: Direction
   className?: string
   as?: ElementType
   style?: CSSProperties
 }
 
-export default function Reveal({ children, delay = 0, direction = "up", className = "", as, style }: RevealProps) {
+export default function Reveal({ children, delay = 0, className = "", as, style }: RevealProps) {
   const { ref, inView } = useInView<HTMLDivElement>()
   const Tag = (as ?? "div") as ElementType
 
   return (
     <Tag
       ref={ref}
-      data-dir={direction}
       className={`reveal ${inView ? "is-visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms`, ...style }}
     >
@@ -60,33 +56,12 @@ export default function Reveal({ children, delay = 0, direction = "up", classNam
   )
 }
 
-/** Encabezado de sección: "01 / PERFIL" + título con gradiente */
-export function SectionHeader({
-  index,
-  eyebrow,
-  title,
-  subtitle,
-}: {
-  index: string
-  eyebrow: string
-  title: string
-  subtitle?: string
-}) {
+/** Encabezado de sección: título + subtítulo opcional, alineados a la izquierda */
+export function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <div className="text-center mb-14">
-      <Reveal>
-        <p className="font-mono text-xs font-bold tracking-[0.25em] text-blue-400 uppercase mb-5">
-          {index} / {eyebrow}
-        </p>
-      </Reveal>
-      <Reveal delay={100}>
-        <h2 className="section-title text-5xl md:text-6xl font-light tracking-tighter pb-2">{title}</h2>
-      </Reveal>
-      {subtitle && (
-        <Reveal delay={200}>
-          <p className="mt-6 text-slate-300 max-w-[680px] mx-auto leading-relaxed">{subtitle}</p>
-        </Reveal>
-      )}
-    </div>
+    <Reveal className="mb-12 md:mb-14 max-w-2xl">
+      <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-slate-50">{title}</h2>
+      {subtitle && <p className="mt-4 text-slate-400 leading-relaxed">{subtitle}</p>}
+    </Reveal>
   )
 }

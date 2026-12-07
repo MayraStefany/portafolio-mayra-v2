@@ -1,8 +1,8 @@
 /**
- * EXPERIENCE SECTION - "04 / Career path"
+ * EXPERIENCE SECTION
  *
- * Timeline profesional (la línea se "dibuja" al entrar en pantalla y los
- * puntos laten) + grid de certificaciones.
+ * Timeline profesional (la línea se "dibuja" al entrar en pantalla) +
+ * lista de certificaciones.
  */
 
 "use client"
@@ -46,84 +46,75 @@ export default function Experience() {
   const { ref: lineRef, inView: lineVisible } = useInView<HTMLDivElement>(0.05)
 
   return (
-    <section id="experience" className="py-24 px-4">
-      <div className="max-w-5xl mx-auto">
+    <section id="experience" className="scroll-mt-16 px-4 py-24 md:py-32">
+      <div className="mx-auto max-w-5xl">
         <SectionHeader
-          index="04"
-          eyebrow="Career path"
           title="Experiencia & Certificaciones"
           subtitle="Trayectoria profesional y credenciales en tecnologías DevOps y Cloud."
         />
 
         {/* Historial profesional */}
-        <Reveal>
-          <h3 className="text-2xl text-blue-400 mb-10">Historial profesional</h3>
-        </Reveal>
-
-        <div ref={lineRef} className="relative mb-12">
+        <h3 className="sr-only">Historial profesional</h3>
+        <div ref={lineRef} className="relative mb-24">
           <div
-            className={`timeline-line ${lineVisible ? "is-visible" : ""} absolute left-[13px] top-2 bottom-0 w-px bg-gradient-to-b from-blue-500 via-blue-500/60 to-slate-700`}
+            aria-hidden
+            className={`timeline-line ${lineVisible ? "is-visible" : ""} absolute left-[5px] top-2 bottom-2 w-px bg-slate-800`}
           />
 
-          <div className="space-y-14">
+          <ol className="space-y-14">
             {experiences.map((exp, idx) => (
-              <Reveal key={exp.role} direction="left" delay={idx * 150} className="relative pl-12">
-                {/* Punto del timeline */}
-                <span className="absolute left-[6px] top-1.5 flex h-4 w-4 items-center justify-center">
-                  <span className="animate-ping-ring absolute inline-flex h-full w-full rounded-full bg-blue-500/50" />
-                  <span className="relative h-4 w-4 rounded-full border-2 border-blue-500 bg-[#050b1a] flex items-center justify-center">
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
-                  </span>
-                </span>
+              <Reveal as="li" key={exp.role} delay={idx * 120} className="relative pl-10">
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-[7px] h-[11px] w-[11px] rounded-full border-2 border-sky-400 bg-[#050b1a]"
+                />
 
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-2">
-                  <h4 className="text-xl text-blue-400">{exp.role}</h4>
-                  <span className="font-mono text-xs font-bold text-slate-400 whitespace-nowrap">{exp.period}</span>
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h4 className="text-xl font-semibold tracking-tight text-slate-50">{exp.role}</h4>
+                  <span className="text-sm text-slate-400 tabular-nums whitespace-nowrap">{exp.period}</span>
                 </div>
-                <p className="font-bold text-slate-100 mb-1">{exp.company}</p>
-                <p className="text-slate-300 leading-[1.85]">{exp.description}</p>
+                <p className="mt-1 font-medium text-sky-400">{exp.company}</p>
+                <p className="mt-4 max-w-[68ch] leading-relaxed text-slate-400">{exp.description}</p>
 
-                <p className="text-sm text-blue-400/80 mt-1 mb-2">Tecnologías:</p>
-                <div className="flex flex-wrap gap-2 mb-2">
+                <ul className="mt-4 space-y-2 text-[15px] text-slate-300">
+                  {exp.achievements.map((a) => (
+                    <li key={a} className="flex items-start gap-2.5">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-sky-400" aria-hidden />
+                      <span>{a}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap gap-2" aria-label="Tecnologías">
                   {exp.technologies.map((tech) => (
                     <span key={tech} className="tech-chip">
                       {tech}
                     </span>
                   ))}
                 </div>
-
-                <ul className="text-sm text-slate-300 space-y-1">
-                  {exp.achievements.map((a) => (
-                    <li key={a} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                      <span>{a}</span>
-                    </li>
-                  ))}
-                </ul>
               </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
 
         {/* Certificaciones */}
         <Reveal>
-          <h3 className="text-2xl text-blue-400 mb-8">Certificaciones</h3>
+          <h3 className="mb-6 text-xl font-semibold tracking-tight text-slate-50">Certificaciones</h3>
         </Reveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {certifications.map((cert, idx) => (
-            <Reveal key={cert.name} direction="scale" delay={idx * 100}>
-              <div className="card-surface p-6 h-full">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-slate-100 text-[17px] mb-2">{cert.name}</p>
-                    <p className="text-sm text-blue-400">{cert.issuer}</p>
-                  </div>
-                  <span className="font-mono text-xs font-bold text-slate-400 whitespace-nowrap">{cert.year}</span>
-                </div>
+        <ul className="divide-y divide-slate-800 border-y border-slate-800">
+          {certifications.map((cert) => (
+            <li
+              key={cert.name}
+              className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            >
+              <div>
+                <p className="font-medium text-slate-100">{cert.name}</p>
+                <p className="mt-1 text-sm text-slate-400">{cert.issuer}</p>
               </div>
-            </Reveal>
+              <span className="text-sm text-slate-400 tabular-nums whitespace-nowrap">{cert.year}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

@@ -15,7 +15,7 @@
  * Características Principales:
  * - Diseño responsivo y moderno
  * - Animaciones suaves en scroll
- * - Sistema de colores azul/cyan profesional
+ * - Paleta sobria: azul marino + un solo acento celeste
  * - Componentes reutilizables y modulares
  * - Botones y links totalmente funcionales
  *
@@ -42,13 +42,9 @@ export default function Home() {
 
       {/* Secciones del Portafolio */}
       <Hero />
-      <hr className="section-divider" />
       <About />
-      <hr className="section-divider" />
       <Skills />
-      <hr className="section-divider" />
       <Projects />
-      <hr className="section-divider" />
       <Experience />
       <Footer />
     </main>

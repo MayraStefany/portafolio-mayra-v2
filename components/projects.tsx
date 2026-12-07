@@ -1,12 +1,12 @@
 /**
- * PROJECTS SECTION - "03 / Selected work"
+ * PROJECTS SECTION
  *
  * Tarjetas que giran en 3D: al hacer clic se muestra el resumen del proyecto
  * (descripción + impacto + tecnologías). Solo una tarjeta puede estar
  * volteada a la vez: al abrir otra, la anterior vuelve a su frente.
  *
  * - Filtros por categoría (las tarjetas re-animan y se cierran al cambiar)
- * - Zoom suave de la imagen y elevación de la tarjeta en hover
+ * - Zoom suave de la imagen en hover
  *
  * Imágenes en /public/projects.
  */
@@ -14,7 +14,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight, Zap } from "lucide-react"
+import { ArrowLeft, ArrowRight, Zap } from "lucide-react"
 import Reveal, { SectionHeader } from "@/components/reveal"
 
 type Category = "frontend" | "fullstack" | "automation"
@@ -100,26 +100,25 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="py-24 px-4">
-      <div className="max-w-5xl mx-auto">
+    <section id="projects" className="scroll-mt-16 px-4 py-24 md:py-32">
+      <div className="mx-auto max-w-5xl">
         <SectionHeader
-          index="03"
-          eyebrow="Selected work"
           title="Proyectos destacados"
           subtitle="Proyectos personales donde desarrollo código, exploro IA y diseño soluciones escalables desde el frontend hasta la automatización."
         />
 
         {/* Filtros */}
-        <Reveal delay={250}>
-          <div className="flex justify-center gap-3 mb-12 flex-wrap">
+        <Reveal>
+          <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos">
             {filters.map((f) => (
               <button
                 key={f.id}
                 onClick={() => changeFilter(f.id)}
-                className={`rounded-full px-5 py-3 font-bold transition-all duration-300 active:scale-95 ${
+                aria-pressed={selected === f.id}
+                className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                   selected === f.id
-                    ? "bg-blue-500 text-white shadow-[0_8px_24px_-8px_rgba(59,130,246,0.9)]"
-                    : "bg-slate-800/80 text-slate-200 hover:bg-slate-700 hover:-translate-y-0.5"
+                    ? "border-slate-100 bg-slate-100 text-slate-950"
+                    : "border-slate-800 text-slate-300 hover:border-slate-600 hover:text-slate-100"
                 }`}
               >
                 {f.label}
@@ -129,13 +128,13 @@ export default function Projects() {
         </Reveal>
 
         {/* Grid: key = filtro para relanzar la animación al cambiar */}
-        <div key={selected} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div key={selected} className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {visible.map((project, idx) => {
             const isFlipped = flipped === project.title
             const toggle = () => setFlipped(isFlipped ? null : project.title)
 
             return (
-              <Reveal key={project.title} delay={idx * 120} className="h-full">
+              <Reveal key={project.title} delay={(idx % 2) * 100} className="h-full">
                 <div className="flip-scene h-full">
                   <div
                     className={`flip-card relative h-full ${isFlipped ? "is-flipped" : ""}`}
@@ -146,28 +145,27 @@ export default function Projects() {
                       className="flip-face card-surface group overflow-hidden h-full flex flex-col cursor-pointer"
                       aria-hidden={isFlipped}
                     >
-                      <div className="relative h-48 overflow-hidden border-b border-slate-700/60">
+                      <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-800">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={project.image}
                           alt={project.title}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c1730]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                       </div>
 
-                      <div className="p-7 flex flex-col flex-1">
-                        <div className="flex items-start justify-between gap-3 mb-5">
-                          <h3 className="text-lg md:text-xl tracking-tight text-slate-100">{project.title}</h3>
-                          <span className="shrink-0 rounded-full bg-blue-900/70 border border-blue-700/50 px-3 py-1 text-[11px] font-bold text-blue-300">
+                      <div className="flex flex-1 flex-col p-6 md:p-7">
+                        <div className="mb-3 flex items-start justify-between gap-3">
+                          <h3 className="text-lg font-semibold tracking-tight text-slate-50">{project.title}</h3>
+                          <span className="shrink-0 rounded-full border border-slate-700 px-2.5 py-0.5 text-xs font-medium text-slate-300">
                             {project.status}
                           </span>
                         </div>
 
-                        <p className="text-[15px] text-slate-300 leading-[1.85]">{project.description}</p>
+                        <p className="text-[15px] leading-relaxed text-slate-400">{project.description}</p>
 
-                        <div className="mt-2">
+                        <div className="mt-5">
                           <Tags tags={project.tags} />
                         </div>
 
@@ -179,26 +177,27 @@ export default function Projects() {
                             e.stopPropagation()
                             toggle()
                           }}
-                          className="mt-6 inline-flex items-center gap-1.5 self-start font-mono text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
+                          className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-medium text-sky-400 transition-colors hover:text-sky-300"
                         >
                           Ver resumen del proyecto
-                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                         </button>
                       </div>
                     </article>
 
                     {/* ---------- Reverso: resumen ---------- */}
                     <article
-                      className="flip-face flip-back card-surface absolute inset-0 flex flex-col p-7 cursor-pointer border-sky-400/70"
+                      className="flip-face flip-back card-surface absolute inset-0 flex cursor-pointer flex-col overflow-y-auto p-6 md:p-7"
                       aria-hidden={!isFlipped}
                     >
-                      <p className="font-mono text-[11px] font-bold text-sky-400 mb-3">Resumen del proyecto</p>
-                      <h3 className="text-lg md:text-xl tracking-tight text-slate-100 mb-5">{project.title}</h3>
-                      <p className="text-[15px] text-slate-300 leading-[1.85]">{project.description}</p>
+                      <h3 className="mb-4 text-lg font-semibold tracking-tight text-slate-50">{project.title}</h3>
+                      <p className="text-[15px] leading-relaxed text-slate-400">{project.description}</p>
 
-                      <div className="mt-6 mb-6 flex items-center gap-3 rounded-r-lg border-l-2 border-sky-400 bg-slate-900/60 px-4 py-4">
-                        <Zap className="w-4 h-4 text-sky-400 shrink-0" />
-                        <p className="text-[13px] font-bold text-sky-400 leading-snug">Impacto: {project.impact}</p>
+                      <div className="my-6 flex items-start gap-3 rounded-lg bg-sky-400/10 px-4 py-3.5">
+                        <Zap className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden />
+                        <p className="text-sm leading-snug text-sky-200">
+                          <span className="font-semibold text-sky-300">Impacto:</span> {project.impact}
+                        </p>
                       </div>
 
                       <Tags tags={project.tags} />
@@ -210,10 +209,10 @@ export default function Projects() {
                           e.stopPropagation()
                           setFlipped(null)
                         }}
-                        className="mt-auto pt-6 inline-flex items-center gap-1.5 self-start font-mono text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
+                        className="mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-sm font-medium text-sky-400 transition-colors hover:text-sky-300"
                       >
+                        <ArrowLeft className="h-4 w-4" />
                         Volver a la tarjeta
-                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
                     </article>
                   </div>

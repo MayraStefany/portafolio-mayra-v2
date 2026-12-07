@@ -1,117 +1,90 @@
 /**
  * FOOTER - Contacto
  *
- * Branding, navegación rápida, datos de contacto y redes
- * (LinkedIn, GitHub y descarga del CV).
+ * Llamada a contactar, datos de contacto, redes (LinkedIn, GitHub)
+ * y descarga del CV.
  */
 
 "use client"
 
-import Link from "next/link"
-import { ExternalLink } from "lucide-react"
-import Reveal from "@/components/reveal"
+import { ArrowUpRight, Download } from "lucide-react"
 
 const CV_URL = "/CV_Mayra%20Torres%20Munares.pdf"
 
-const quickLinks = [
-  { label: "Inicio", href: "#home" },
-  { label: "Sobre mí", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Proyectos", href: "#projects" },
-  { label: "Experiencia", href: "#experience" },
+const socials = [
+  { label: "LinkedIn", href: "https://linkedin.com/in/mayra-stefany-torres-munares" },
+  { label: "GitHub", href: "https://github.com/MayraStefany" },
 ]
 
-const socials = [
-  { label: "LinkedIn", short: "in", href: "https://linkedin.com/in/mayra-stefany-torres-munares" },
-  { label: "GitHub", short: "gh", href: "https://github.com/MayraStefany" },
-]
+const linkClass = "text-slate-400 transition-colors duration-200 hover:text-slate-50"
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer id="contact" className="mt-16 border-t border-slate-800 bg-[#040915] px-4 pt-20 pb-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1.3fr_1fr] gap-10 mb-14">
-          {/* Branding */}
-          <Reveal>
-            <p className="font-extrabold tracking-tight mb-3">
-              <span className="text-sm text-slate-300">Mayra</span>{" "}
-              <span className="text-xl text-blue-300">| DevOps Engineer</span>
-            </p>
-            <p className="text-[13px] text-slate-300 leading-[1.9] max-w-[230px]">
-              Soluciones de infraestructura, automatización y escalabilidad para empresas modernas.
-            </p>
-          </Reveal>
+    <footer id="contact" className="scroll-mt-16 border-t border-slate-800 bg-[#040915] px-4 pt-24 pb-10 md:pt-32">
+      <div className="mx-auto max-w-5xl">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-slate-50">Hablemos</h2>
+          <p className="mt-4 leading-relaxed text-slate-400">
+            Soluciones de infraestructura, automatización y escalabilidad para empresas modernas.
+          </p>
+          <a
+            href="mailto:mayratorresmunares@gmail.com"
+            className="mt-8 inline-block text-xl md:text-2xl font-medium text-sky-400 underline decoration-sky-400/30 underline-offset-[6px] transition-colors hover:text-sky-300 hover:decoration-sky-300"
+          >
+            mayratorresmunares@gmail.com
+          </a>
+        </div>
 
-          {/* Navegación */}
-          <Reveal delay={100}>
-            <h4 className="text-slate-100 mb-5">Navegación</h4>
-            <ul className="space-y-2.5">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[13px] text-blue-300 hover:text-sky-300 hover:translate-x-1 inline-block transition-all duration-300"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          {/* Contacto */}
-          <Reveal delay={200}>
-            <h4 className="text-slate-100 mb-5">Contacto</h4>
-            <ul className="space-y-2.5 text-[13px] text-slate-300">
+        <div className="mt-16 grid grid-cols-1 gap-10 border-t border-slate-800 pt-10 sm:grid-cols-3">
+          <div>
+            <h3 className="mb-4 text-sm font-medium text-slate-100">Contacto</h3>
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="mailto:mayratorresmunares@gmail.com" className="hover:text-sky-300 transition-colors">
-                  mayratorresmunares@gmail.com
-                </a>
-              </li>
-              <li>
-                <a href="tel:+51951062517" className="hover:text-sky-300 transition-colors">
+                <a href="tel:+51951062517" className={linkClass}>
                   +51 951 062 517
                 </a>
               </li>
-              <li>Ubicación: Perú</li>
+              <li className="text-slate-400">Perú</li>
             </ul>
-          </Reveal>
+          </div>
 
-          {/* Redes */}
-          <Reveal delay={300}>
-            <h4 className="text-slate-100 mb-5">Sígueme</h4>
-            <div className="flex items-center gap-4 text-[13px] text-slate-300">
+          <div>
+            <h3 className="mb-4 text-sm font-medium text-slate-100">Redes</h3>
+            <ul className="space-y-2.5 text-sm">
               {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={s.label}
-                  aria-label={s.label}
-                  className="font-bold hover:text-sky-300 hover:-translate-y-0.5 transition-all duration-300"
-                >
-                  {s.short}
-                </a>
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1 ${linkClass}`}
+                  >
+                    {s.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                  </a>
+                </li>
               ))}
-              <a
-                href={CV_URL}
-                download="CV_Mayra Torres Munares.pdf"
-                title="Descargar CV"
-                aria-label="Descargar CV"
-                className="hover:text-sky-300 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </div>
-          </Reveal>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-4 text-sm font-medium text-slate-100">Currículum</h3>
+            <a
+              href={CV_URL}
+              download="CV_Mayra Torres Munares.pdf"
+              className={`inline-flex items-center gap-1.5 text-sm ${linkClass}`}
+            >
+              <Download className="h-4 w-4" aria-hidden />
+              Descargar CV (PDF)
+            </a>
+          </div>
         </div>
 
-        <div className="pt-7 border-t border-slate-800 flex flex-col md:flex-row gap-2 justify-between text-xs">
-          <p className="text-slate-300">© {currentYear} Mayra Torres. Todos los derechos reservados.</p>
-          <p className="text-slate-500">Diseñado y desarrollado con pasión por la tecnología.</p>
+        <div className="mt-16 flex flex-col justify-between gap-2 border-t border-slate-800 pt-6 text-xs text-slate-500 md:flex-row">
+          <p>© {currentYear} Mayra Torres. Todos los derechos reservados.</p>
+          <p>Diseñado y desarrollado con pasión por la tecnología.</p>
         </div>
       </div>
     </footer>

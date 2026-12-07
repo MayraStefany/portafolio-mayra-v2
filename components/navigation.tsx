@@ -52,24 +52,23 @@ export default function Navigation() {
   return (
     <nav
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled ? "bg-[#050b1a]/85 backdrop-blur-md border-slate-800" : "bg-[#050b1a]/60 border-slate-800/60"
+        scrolled ? "bg-[#050b1a]/90 backdrop-blur-md border-slate-800" : "bg-[#050b1a] border-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="#home" className="text-[17px] font-extrabold tracking-tight whitespace-nowrap">
-          <span className="text-sky-400">Mayra</span>
-          <span className="text-slate-100"> | DevOps Engineer</span>
+        <Link href="#home" className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-slate-50">
+          Mayra Torres
+          <span className="font-normal text-slate-400"> · DevOps Engineer</span>
         </Link>
 
-        <div className="hidden md:flex gap-10">
+        <div className="hidden md:flex gap-8">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`relative text-sm font-bold transition-colors duration-300 after:absolute after:left-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-sky-400 after:transition-all after:duration-300 ${
-                active === item.href
-                  ? "text-white after:w-full"
-                  : "text-slate-300 hover:text-white after:w-0 hover:after:w-full"
+              aria-current={active === item.href ? "true" : undefined}
+              className={`text-sm font-medium transition-colors duration-200 ${
+                active === item.href ? "text-sky-400" : "text-slate-400 hover:text-slate-100"
               }`}
             >
               {item.label}
@@ -79,7 +78,7 @@ export default function Navigation() {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-sky-400"
+          className="md:hidden -mr-2 p-2 text-slate-200"
           aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={isOpen}
         >
@@ -99,7 +98,7 @@ export default function Navigation() {
               key={item.href}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className="py-2 font-bold text-slate-300 hover:text-sky-400 transition-colors"
+              className="py-2.5 font-medium text-slate-300 transition-colors hover:text-slate-50"
             >
               {item.label}
             </Link>
